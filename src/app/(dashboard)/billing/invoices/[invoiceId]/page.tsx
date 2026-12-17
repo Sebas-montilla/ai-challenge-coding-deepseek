@@ -1,5 +1,6 @@
 import { InvoiceDetailScreen } from '@/modules/billing';
 
-export default function InvoiceDetailPage({ params }: { params: { invoiceId: string } }) {
-  return <InvoiceDetailScreen invoiceId={params.invoiceId} />;
+export default async function InvoiceDetailPage({ params }: { params: Promise<{ invoiceId: string }> }) {
+  const { invoiceId } = await params;
+  return <InvoiceDetailScreen invoiceId={invoiceId} />;
 }
